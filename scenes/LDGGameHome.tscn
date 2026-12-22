@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c72527rofaoil"]
+
+[ext_resource type="Script" uid="uid://bevjf0jifrnno" path="res://scripts/ui/scene_switch_button.gd" id="1_2ldlf"]
+[ext_resource type="Script" uid="uid://ciuowunohmtap" path="res://scripts/ui/cpu_level_button.gd" id="2_doe6n"]
+
+[node name="LDGGameHome" type="Node2D" unique_id=1827711200]
+
+[node name="TITLE" type="Label" parent="." unique_id=1020562560]
+offset_left = 1.0
+offset_top = 57.0
+offset_right = 961.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 32
+text = "LEGALLY DISTINCT GAME"
+horizontal_alignment = 1
+
+[node name="SUBTEXT" type="Label" parent="." unique_id=1772078215]
+offset_top = 88.99998
+offset_right = 989.686
+offset_bottom = 107.25073
+scale = Vector2(0.9700046, 0.98626167)
+theme_override_font_sizes/font_size = 16
+text = "WHERE A BALL BOUNCES BETWEEN TWO PLATFORMS"
+horizontal_alignment = 1
+
+[node name="Enter CPU" type="Button" parent="." unique_id=2102873026]
+offset_left = 324.0
+offset_top = 284.0
+offset_right = 512.0
+offset_bottom = 328.0
+text = "VS CPU"
+script = ExtResource("1_2ldlf")
+target_scene = "uid://cta4e7ewh4y1m"
+game_mode = 2
+
+[node name="Choose CPU" type="Button" parent="." unique_id=584353744]
+offset_left = 519.0
+offset_top = 284.0
+offset_right = 627.0
+offset_bottom = 328.0
+text = "DUMMY"
+script = ExtResource("2_doe6n")
+
+[node name="Enter 2p" type="Button" parent="." unique_id=1326938110]
+offset_left = 324.0
+offset_top = 230.0
+offset_right = 626.0
+offset_bottom = 274.0
+text = "Local 2p"
+script = ExtResource("1_2ldlf")
+target_scene = "uid://cta4e7ewh4y1m"
+game_mode = 1
+
+[node name="Label3" type="Label" parent="." unique_id=337237555]
+offset_left = 1.0
+offset_top = 542.0
+offset_right = 161.0
+offset_bottom = 558.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.13725491)
+theme_override_font_sizes/font_size = 8
+text = " sirJavaDrinKer"
+vertical_alignment = 2

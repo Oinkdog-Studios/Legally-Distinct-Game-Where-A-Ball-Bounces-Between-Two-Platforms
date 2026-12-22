@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cta4e7ewh4y1m"]
+
+[ext_resource type="Script" uid="uid://csaogbh8500lv" path="res://scripts/ui/score.gd" id="1_87jt8"]
+[ext_resource type="Script" uid="uid://bjstr36mh1xx0" path="res://scripts/ui/dotted_line.gd" id="1_wfuor"]
+[ext_resource type="Script" uid="uid://br1o443tlivbd" path="res://scripts/main_key_capture.gd" id="1_x1wvr"]
+[ext_resource type="Script" uid="uid://51st27sdyhdb" path="res://scripts/ball/ball.gd" id="2_bctup"]
+[ext_resource type="Script" uid="uid://c6ewfj5rcqnf1" path="res://scripts/ui/esc_notif.gd" id="3_6jfwe"]
+[ext_resource type="Script" uid="uid://baof0umcj7wpq" path="res://scripts/ball/ball_look.gd" id="3_rx2wb"]
+[ext_resource type="Script" uid="uid://cmoljurey2ges" path="res://scripts/paddle/paddle.gd" id="3_vat15"]
+[ext_resource type="Script" uid="uid://dvhgflvix02kr" path="res://scripts/ball/ball_screen_effects.gd" id="4_ejnx5"]
+[ext_resource type="Script" uid="uid://bfd6u364rsrrx" path="res://scripts/ball/ball_sound.gd" id="5_wfuor"]
+[ext_resource type="Script" uid="uid://dymjrlx55lio1" path="res://scripts/paddle/paddle_ai.gd" id="7_ejnx5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
+
+[sub_resource type="Curve" id="Curve_d21ai"]
+_data = [Vector2(0, 0), 0.0, 1.2598494, 0, 0, Vector2(1, 1), 1.2975826, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_0e48y"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.78431374)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0e48y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(20, 230)
+
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_epypp"]
+
+[node name="LDGGameMain" type="Node2D" unique_id=150996883]
+script = ExtResource("1_x1wvr")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1275548514]
+position = Vector2(480, -7)
+points = PackedVector2Array(0, 8, 0, 226.3636, 0, 544)
+width = 5.0
+script = ExtResource("1_wfuor")
+gap = 18.0
+
+[node name="EscNotif" type="Label" parent="." unique_id=1961028765]
+offset_left = 8.0
+offset_top = 520.0
+offset_right = 328.0
+offset_bottom = 536.0
+theme_override_font_sizes/font_size = 8
+text = "---"
+vertical_alignment = 2
+script = ExtResource("3_6jfwe")
+
+[node name="Score" type="Label" parent="." unique_id=559551013]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 8.0
+offset_right = 960.0
+offset_bottom = 45.0
+grow_horizontal = 2
+text = "0   0"
+horizontal_alignment = 1
+script = ExtResource("1_87jt8")
+single_format = "%d   "
+two_player_format = "%d   %d"
+
+[node name="Ball" type="CollisionShape2D" parent="." unique_id=423690166 node_paths=PackedStringArray("paddle1", "paddle2")]
+position = Vector2(480, 270)
+shape = SubResource("CircleShape2D_epypp")
+script = ExtResource("2_bctup")
+paddle1 = NodePath("../Paddle1")
+paddle2 = NodePath("../Paddle2")
+
+[node name="Trail" type="Line2D" parent="Ball" unique_id=182217544]
+position = Vector2(-583, -292)
+points = PackedVector2Array(583, 292)
+width = 20.0
+width_curve = SubResource("Curve_d21ai")
+gradient = SubResource("Gradient_0e48y")
+joint_mode = 1
+begin_cap_mode = 2
+round_precision = 12
+
+[node name="Mesh" type="MeshInstance2D" parent="Ball" unique_id=260982140]
+position = Vector2(0.1299429, 0.12499666)
+scale = Vector2(19.76246, 19.749992)
+mesh = SubResource("SphereMesh_0e48y")
+
+[node name="BallFX" type="Node" parent="Ball" unique_id=388786755 node_paths=PackedStringArray("trail")]
+script = ExtResource("3_rx2wb")
+trail = NodePath("../Trail")
+
+[node name="ScreenFX" type="Node" parent="Ball" unique_id=1552045556]
+script = ExtResource("4_ejnx5")
+
+[node name="Sounds" type="Node" parent="Ball" unique_id=133203530]
+script = ExtResource("5_wfuor")
+
+[node name="Paddle1" type="CollisionShape2D" parent="." unique_id=67319761 node_paths=PackedStringArray("ball")]
+position = Vector2(50, 270)
+scale = Vector2(0.82099396, 0.44414428)
+shape = SubResource("RectangleShape2D_epypp")
+script = ExtResource("3_vat15")
+ball = NodePath("../Ball")
+
+[node name="Texture" type="Sprite2D" parent="Paddle1" unique_id=156806573]
+position = Vector2(-0.11517006, 3.0398369e-06)
+scale = Vector2(0.31609908, 3.5937495)
+texture = SubResource("DrawableTexture2D_epypp")
+
+[node name="Paddle2" type="CollisionShape2D" parent="." unique_id=1184621902 node_paths=PackedStringArray("ball")]
+position = Vector2(910, 270)
+scale = Vector2(0.8209944, 0.44414452)
+shape = SubResource("RectangleShape2D_epypp")
+script = ExtResource("3_vat15")
+paddle = 2
+ball = NodePath("../Ball")
+
+[node name="PaddleAI" type="Node" parent="Paddle2" unique_id=2048844055 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_ejnx5")
+ball = NodePath("../../Ball")
+
+[node name="Texture" type="Sprite2D" parent="Paddle2" unique_id=1869998842]
+position = Vector2(4.605204e-05, 0)
+scale = Vector2(0.31249845, 3.5959463)
+texture = SubResource("DrawableTexture2D_epypp")
